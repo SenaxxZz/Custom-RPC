@@ -33,8 +33,8 @@ Small Electron app I made to set a custom Discord Rich Presence without touching
 ### 2. Install & run
 
 ```bash
-git clone https://github.com/SenaxZz/discord-custom-rpc.git
-cd discord-custom-rpc
+git clone https://github.com/SenaxxZz/Custom-RPC.git
+cd Custom-RPC
 npm install
 npm start
 ```
@@ -76,4 +76,4 @@ Open an issue first so we're on the same page, then:
 
 ## License
 
-[MIT](LICENSE) © SenaxZz
+[MIT](LICENSE) © SenaxxZz
