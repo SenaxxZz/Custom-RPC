@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>Discord Custom RPC</title>
+</head>
+
+<body>
+    <div class="titlebar">
+        <div class="titlebar-title">
+            <span class="logo">🎮</span>
+            Discord Custom RPC
+        </div>
+        <div class="titlebar-controls">
+            <button id="minimize-btn" class="control-btn minimize">─</button>
+            <button id="close-btn" class="control-btn close">✕</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="status-indicator" id="status-indicator">
+            <span class="status-dot"></span>
+            <span class="status-text">Déconnecté</span>
+        </div>
+
+        <div class="form-section">
+            <h3>Configuration</h3>
+
+            <div class="form-group">
+                <label for="clientId">Client ID *</label>
+                <input type="text" id="clientId" placeholder="ID de l'application">
+                <small>Dispo sur le <a href="#" id="dev-portal-link">portail dev Discord</a></small>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Texte</h3>
+
+            <div class="form-group">
+                <label for="details">Details</label>
+                <input type="text" id="details" placeholder="Texte principal" maxlength="128">
+            </div>
+
+            <div class="form-group">
+                <label for="state">State</label>
+                <input type="text" id="state" placeholder="Texte secondaire" maxlength="128">
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Images</h3>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="largeImageKey">Grande image</label>
+                    <input type="text" id="largeImageKey" placeholder="Nom de l'asset">
+                </div>
+                <div class="form-group">
+                    <label for="largeImageText">Tooltip</label>
+                    <input type="text" id="largeImageText" placeholder="Au survol">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="smallImageKey">Petite image</label>
+                    <input type="text" id="smallImageKey" placeholder="Nom de l'asset">
+                </div>
+                <div class="form-group">
+                    <label for="smallImageText">Tooltip</label>
+                    <input type="text" id="smallImageText" placeholder="Au survol">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Boutons</h3>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="button1Label">Bouton 1</label>
+                    <input type="text" id="button1Label" placeholder="Label" maxlength="32">
+                </div>
+                <div class="form-group">
+                    <label for="button1Url">Lien</label>
+                    <input type="text" id="button1Url" placeholder="https://...">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="button2Label">Bouton 2</label>
+                    <input type="text" id="button2Label" placeholder="Label" maxlength="32">
+                </div>
+                <div class="form-group">
+                    <label for="button2Url">Lien</label>
+                    <input type="text" id="button2Url" placeholder="https://...">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Options</h3>
+
+            <div class="toggle-group">
+                <label class="toggle">
+                    <input type="checkbox" id="useTimestamp">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Temps écoulé</span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle">
+                    <input type="checkbox" id="autoStart">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Démarrer avec Windows</span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle">
+                    <input type="checkbox" id="autoConnect">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Auto-connect</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="start-btn" class="btn btn-primary">
+                <span class="btn-icon">▶</span>
+                Lancer
+            </button>
+            <button id="stop-btn" class="btn btn-secondary" disabled>
+                <span class="btn-icon">■</span>
+                Stop
+            </button>
+        </div>
+
+        <div id="error-message" class="error-message"></div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>
